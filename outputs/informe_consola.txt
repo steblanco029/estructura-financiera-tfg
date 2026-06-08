@@ -1,0 +1,105 @@
+
+======================================================================
+1. CARGA Y LIMPIEZA DEL PANEL
+======================================================================
+Observaciones: 70  |  Empresas: 7  |  Periodo: 2015-2024
+
+======================================================================
+2-3. WINSORIZACION (percentiles 5 y 95; el TSR no se winsoriza)
+======================================================================
+                variable  min_antes  max_antes  min_despues  max_despues
+Deuda / Patrimonio (D/E)     0.3761    20.7724     0.764265     7.416830
+    Deuda Total / EBITDA     0.2000   110.0000     1.918355    21.523265
+  Cobertura de intereses     0.1000    15.1924     0.823610    13.308475
+                     PER -1102.5000    28.6504     1.979525    24.421785
+           Price-to-Book     0.2000     4.8973     0.200000     4.340685
+
+======================================================================
+TABLA 4. ESTADISTICOS DESCRIPTIVOS POR SECTOR (winsorizados)
+======================================================================
+                       Construccion  Energia
+variable  estadistico                       
+TSR       media              -0.277    0.078
+          mediana            -0.204    0.156
+          desv_tip            0.613    0.407
+DE        media               3.978    1.349
+          mediana             3.911    1.267
+          desv_tip            2.222    0.503
+DEBITDA   media              13.979    3.586
+          mediana            14.235    3.451
+          desv_tip            5.392    1.211
+Cobertura media               2.316    8.258
+          mediana             2.118    8.559
+          desv_tip            1.265    3.993
+PER       media              12.018   13.599
+          mediana            11.165   12.697
+          desv_tip            6.200    6.376
+PBV       media               2.607    1.683
+          mediana             2.749    1.757
+          desv_tip            1.302    1.036
+
+======================================================================
+TABLA 3. DIAGNOSTICO DE MULTICOLINEALIDAD (VIF)
+======================================================================
+                variable   VIF
+Deuda / Patrimonio (D/E) 1.513
+    Deuda Total / EBITDA 1.587
+  Cobertura de intereses 1.560
+                     PER 1.007
+           Price-to-Book 1.175
+Umbral critico de referencia: VIF > 5
+
+======================================================================
+TABLA 6. MODELO PRINCIPAL (MCO con errores robustos HC3)
+======================================================================
+                   variable  coeficiente  err_robusto      t  p_valor signif
+   Deuda / Patrimonio (D/E)      -0.1158       0.0562 -2.060   0.0394     **
+       Deuda Total / EBITDA      -0.0011       0.0279 -0.039   0.9692   n.s.
+     Cobertura de intereses      -0.0238       0.0188 -1.266   0.2054   n.s.
+                        PER       0.0020       0.0105  0.191   0.8487   n.s.
+              Price-to-Book       0.0574       0.0551  1.041   0.2979   n.s.
+Dummy sector (construccion)      -0.2296       0.5160 -0.445   0.6563   n.s.
+{'N': 70, 'R2': np.float64(0.4156), 'R2_ajustado': np.float64(0.2533)}
+
+======================================================================
+MODELOS INCREMENTALES (R2 ajustado por bloques)
+======================================================================
+  V1: R2=0.2110  R2_ajustado=0.1751
+  V2: R2=0.2608  R2_ajustado=0.1904
+  V3: R2=0.4156  R2_ajustado=0.2533
+
+======================================================================
+TABLA 7. DIFERENCIAS SECTORIALES
+======================================================================
+Termino de interaccion D/E x sector: coef=-0.0702  p=0.7363
+      sector  coef_DE   p_DE     R2  R2_ajustado  N
+Construccion  -0.1093 0.0333 0.2431       0.0854 30
+     Energia  -0.1530 0.1703 0.2708       0.1636 40
+
+======================================================================
+DIAGNOSTICOS DEL MODELO PRINCIPAL
+======================================================================
+Breusch-Pagan (heterocedasticidad): LM p-valor = 0.3157
+Durbin-Watson (autocorrelacion):    1.7337  (ideal ~ 2)
+Hausman (EF vs Pooled OLS):          H = 0.0, p = 1.0  =>  Pooled OLS
+
+======================================================================
+9. GENERACION DE FIGURAS
+======================================================================
+  figura: outputs/figures/01_evolucion_endeudamiento.png
+  figura: outputs/figures/02_dispersion_de_tsr.png
+  figura: outputs/figures/03_cajas_tsr.png
+  figura: outputs/figures/04_coeficientes_modelo.png
+  figura: outputs/figures/05_comparativa_sectorial.png
+
+======================================================================
+CONTRASTE DE HIPOTESIS
+======================================================================
+H1a (D/E negativo y significativo): CONFIRMADA (coef=-0.1158, p=0.0394)
+H2  (interaccion sectorial significativa): NO confirmada formalmente (p=0.7363); no obstante, el efecto se concentra en construccion (regresiones separadas).
+
+======================================================================
+ANALISIS COMPLETADO
+======================================================================
+Tablas en:  outputs/tables
+Figuras en: outputs/figures
